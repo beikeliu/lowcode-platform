@@ -1,6 +1,6 @@
-import Editor from '@monaco-editor/react'
 import { Alert, Modal, message } from 'antd'
 import type { PreviewSchema } from '../types'
+import { MonacoJsonEditor } from './MonacoJsonEditor'
 
 type SchemaEditorModalProps = {
   open: boolean
@@ -68,19 +68,10 @@ export function SchemaEditorModal({
         type="warning"
       />
       <div className="schema-editor-wrap">
-        <Editor
+        <MonacoJsonEditor
           height="520px"
-          language="json"
-          options={{
-            fontSize: 13,
-            minimap: { enabled: false },
-            scrollBeyondLastLine: false,
-            tabSize: 2,
-            wordWrap: 'on',
-          }}
-          theme="vs-dark"
           value={draft}
-          onChange={(value) => onDraftChange(value ?? '')}
+          onChange={onDraftChange}
         />
       </div>
     </Modal>
